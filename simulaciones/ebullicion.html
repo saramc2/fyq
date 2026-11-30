@@ -11,46 +11,46 @@
         .no-select { user-select: none; -webkit-user-select: none; }
     </style>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col items-center justify-center p-4">
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col items-center justify-center p-4">
 
     <!-- Contenedor Principal -->
-    <div class="max-w-6xl w-full bg-slate-800 rounded-2xl shadow-2xl border border-slate-700 overflow-hidden">
+    <div class="max-w-6xl w-full bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
         
         <!-- Cabecera -->
-        <div class="p-5 sm:p-6 border-b border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white">
             <div>
-                <h1 class="text-xl sm:text-2xl font-bold text-sky-400">Simulación: Ebullición y Curva de Calentamiento</h1>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">Compara simultáneamente el Éter, el Alcohol y el Agua bajo el mismo suministro de calor.</p>
+                <h1 class="text-xl sm:text-2xl font-bold text-sky-600">Simulación: Ebullición y Curva de Calentamiento</h1>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Compara simultáneamente el Éter, el Alcohol y el Agua bajo el mismo suministro de calor.</p>
             </div>
             <div class="flex items-center gap-3">
-                <button id="playPauseBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition shadow">
+                <button id="playPauseBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-sm">
                     ⏸ Pausar
                 </button>
-                <button id="resetBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-700 hover:bg-slate-600 text-white transition">
+                <button id="resetBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-200 hover:bg-slate-300 text-slate-700 transition">
                     ↺ Reiniciar
                 </button>
             </div>
         </div>
 
         <!-- Área de Simulación (3 Vasos a la izquierda + Gráfica de Calentamiento estirada a la derecha) -->
-        <div class="relative w-full h-[470px] sm:h-[450px] bg-slate-950">
+        <div class="relative w-full h-[470px] sm:h-[450px] bg-white">
             <canvas id="simCanvas" class="w-full h-full block"></canvas>
         </div>
 
         <!-- Panel de Controles -->
-        <div class="p-5 sm:p-6 bg-slate-800/80 grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-slate-700">
+        <div class="p-5 sm:p-6 bg-slate-50 grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-slate-200">
             
             <!-- Control de Potencia del Mechero (Calor suministrado) -->
-            <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/50">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
                 <div class="flex justify-between items-center mb-2">
-                    <label for="heatSlider" class="font-semibold text-orange-400 flex items-center gap-2">
+                    <label for="heatSlider" class="font-semibold text-orange-600 flex items-center gap-2">
                         🔥 Potencia de Calentamiento
                     </label>
-                    <span id="heatValue" class="font-mono font-bold text-base bg-slate-800 px-2.5 py-0.5 rounded-lg text-orange-300">Media (1.0x)</span>
+                    <span id="heatValue" class="font-mono font-bold text-base bg-orange-50 border border-orange-200 px-2.5 py-0.5 rounded-lg text-orange-700">Media (1.0x)</span>
                 </div>
                 <input type="range" id="heatSlider" min="0" max="2.5" value="1.0" step="0.1" 
-                       class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-orange-500">
-                <div class="flex justify-between text-xs text-slate-500 mt-2">
+                       class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-orange-500">
+                <div class="flex justify-between text-xs text-slate-400 mt-2">
                     <span>0x (Apagado)</span>
                     <span>1.0x (Normal)</span>
                     <span>2.5x (Fuego alto)</span>
@@ -58,16 +58,16 @@
             </div>
 
             <!-- Control de Presión Externa -->
-            <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/50">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
                 <div class="flex justify-between items-center mb-2">
-                    <label for="pressSlider" class="font-semibold text-sky-400 flex items-center gap-2">
+                    <label for="pressSlider" class="font-semibold text-sky-600 flex items-center gap-2">
                         ⬇️ Presión Atmosférica
                     </label>
-                    <span id="pressValue" class="font-mono font-bold text-base bg-slate-800 px-2.5 py-0.5 rounded-lg text-sky-300">1.00 atm</span>
+                    <span id="pressValue" class="font-mono font-bold text-base bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-lg text-sky-700">1.00 atm</span>
                 </div>
                 <input type="range" id="pressSlider" min="0.3" max="1.5" value="1.0" step="0.05" 
-                       class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-sky-500">
-                <div class="flex justify-between text-xs text-slate-500 mt-2">
+                       class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-sky-600">
+                <div class="flex justify-between text-xs text-slate-400 mt-2">
                     <span>0.3 atm (Montaña)</span>
                     <span>1.0 atm (Nivel del mar)</span>
                     <span>1.5 atm (Olla a presión)</span>
@@ -77,8 +77,8 @@
         </div>
 
         <!-- Explicación Didáctica -->
-        <div class="px-6 py-3.5 bg-slate-900/50 border-t border-slate-700/50 text-xs sm:text-sm text-slate-400">
-            💡 <strong>Fíjate en la curva de calentamiento:</strong> Mientras un líquido hierve, toda la energía se usa para romper fuerzas intermoleculares (cambio de estado) y <strong>su temperatura permanece constante (meseta)</strong> hasta que se agota el líquido por completo.
+        <div class="px-6 py-3.5 bg-sky-50/70 border-t border-slate-200 text-xs sm:text-sm text-slate-600">
+            💡 <strong class="text-slate-800">Fíjate en la curva de calentamiento:</strong> Mientras un líquido hierve, toda la energía se usa para romper fuerzas intermoleculares (cambio de estado) y <strong class="text-slate-800">su temperatura permanece constante (meseta)</strong> hasta que se agota el líquido por completo.
         </div>
     </div>
 
@@ -93,6 +93,7 @@
         const playPauseBtn = document.getElementById('playPauseBtn');
         const resetBtn = document.getElementById('resetBtn');
 
+        // Colores ajustados con alto contraste para fondo blanco
         const SUBSTANCES_CONFIG = [
             {
                 key: 'ether',
@@ -101,8 +102,8 @@
                 slope: 24.0,
                 heatRate: 1.45,
                 evapRate: 0.24,
-                color: '#c084fc',
-                liquidBg: 'rgba(192, 132, 252, 0.28)'
+                color: '#9333ea',
+                liquidBg: 'rgba(147, 51, 234, 0.16)'
             },
             {
                 key: 'ethanol',
@@ -111,8 +112,8 @@
                 slope: 25.5,
                 heatRate: 1.15,
                 evapRate: 0.17,
-                color: '#34d399',
-                liquidBg: 'rgba(52, 211, 153, 0.28)'
+                color: '#059669',
+                liquidBg: 'rgba(5, 150, 105, 0.16)'
             },
             {
                 key: 'water',
@@ -121,8 +122,8 @@
                 slope: 28.5,
                 heatRate: 0.85,
                 evapRate: 0.11,
-                color: '#38bdf8',
-                liquidBg: 'rgba(56, 189, 248, 0.28)'
+                color: '#0284c7',
+                liquidBg: 'rgba(2, 132, 199, 0.16)'
             }
         ];
 
@@ -345,6 +346,7 @@
                     ctx.lineWidth = 2;
                     ctx.stroke();
 
+                    // Moléculas visibles proporcionales al líquido restante
                     const visibleCount = Math.ceil(sub.particles.length * sub.liquidLevel);
                     ctx.fillStyle = sub.color;
                     for (let i = 0; i < visibleCount; i++) {
@@ -356,17 +358,20 @@
                         ctx.fill();
                     }
 
-                    ctx.strokeStyle = '#ffffff';
-                    ctx.lineWidth = 1.2;
+                    // Burbujas visibles sobre fondo claro
+                    ctx.strokeStyle = sub.color;
+                    ctx.lineWidth = 1.3;
                     sub.bubbles.forEach(b => {
                         const bpx = bx + b.nx * beakerW;
                         const bpy = liquidTop + b.ny * currentLiquidH;
                         ctx.beginPath();
                         ctx.arc(bpx, bpy, b.r, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                        ctx.fill();
                         ctx.stroke();
                     });
                 } else {
-                    ctx.fillStyle = '#64748b';
+                    ctx.fillStyle = '#94a3b8';
                     ctx.font = 'bold 10px Inter, sans-serif';
                     ctx.textAlign = 'center';
                     ctx.fillText('¡Evaporado!', bx + beakerW / 2, beakerBottom - beakerH * 0.35);
@@ -383,12 +388,13 @@
                     ctx.globalAlpha = 1;
                 });
 
+                // Contorno del vaso de precipitados en gris pizarra oscuro
                 ctx.beginPath();
                 ctx.moveTo(bx, beakerTop);
                 ctx.lineTo(bx, beakerBottom);
                 ctx.lineTo(bx + beakerW, beakerBottom);
                 ctx.lineTo(bx + beakerW, beakerTop);
-                ctx.strokeStyle = '#94a3b8';
+                ctx.strokeStyle = '#475569';
                 ctx.lineWidth = 2.5;
                 ctx.stroke();
 
@@ -398,17 +404,17 @@
                 ctx.fillText(sub.name, bx + beakerW / 2, beakerTop - 22);
 
                 if (sub.liquidLevel > 0) {
-                    ctx.fillStyle = sub.isBoiling ? '#fbbf24' : '#f8fafc';
+                    ctx.fillStyle = sub.isBoiling ? '#d97706' : '#1e293b';
                     ctx.font = 'bold 12px monospace';
                     ctx.fillText(`${sub.temp.toFixed(1)} °C`, bx + beakerW / 2, beakerTop - 7);
                 } else {
-                    ctx.fillStyle = '#64748b';
+                    ctx.fillStyle = '#94a3b8';
                     ctx.font = 'bold 11px monospace';
                     ctx.fillText('Sin líquido', bx + beakerW / 2, beakerTop - 7);
                 }
 
-                ctx.fillStyle = 'rgba(248, 250, 252, 0.75)';
-                ctx.font = '10px Inter, sans-serif';
+                ctx.fillStyle = '#334155';
+                ctx.font = '600 10px Inter, sans-serif';
                 ctx.fillText(`Líq: ${Math.round(sub.liquidLevel * 100)}%`, bx + beakerW / 2, beakerBottom - 6);
             });
 
@@ -420,18 +426,19 @@
             const maxTemp = 125;
             const dynamicMaxTime = Math.max(MAX_GRAPH_TIME, simTime * 1.05);
 
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+            // Fondo blanco puro / gris ultra suave y borde definido
+            ctx.fillStyle = '#f8fafc';
             ctx.fillRect(gx, gy, gw, gh);
-            ctx.strokeStyle = '#334155';
+            ctx.strokeStyle = '#cbd5e1';
             ctx.lineWidth = 1.5;
             ctx.strokeRect(gx, gy, gw, gh);
 
             ctx.textAlign = 'left';
-            ctx.fillStyle = '#e2e8f0';
+            ctx.fillStyle = '#1e293b';
             ctx.font = 'bold 13px Inter, sans-serif';
             ctx.fillText('Curva de Calentamiento (Temperatura vs. Tiempo)', gx, gy - 12);
 
-            ctx.fillStyle = '#94a3b8';
+            ctx.fillStyle = '#64748b';
             ctx.font = '11px Inter, sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText('Tiempo / Calor suministrado →', gx + gw / 2, gy + gh + 25);
@@ -439,13 +446,13 @@
             ctx.textAlign = 'right';
             [20, 40, 60, 80, 100, 120].forEach(t => {
                 const py = gy + gh - (t / maxTemp) * gh;
-                ctx.strokeStyle = 'rgba(51, 65, 85, 0.45)';
+                ctx.strokeStyle = '#e2e8f0';
                 ctx.beginPath();
                 ctx.moveTo(gx, py);
                 ctx.lineTo(gx + gw, py);
                 ctx.stroke();
 
-                ctx.fillStyle = '#94a3b8';
+                ctx.fillStyle = '#64748b';
                 ctx.font = '10px Inter, sans-serif';
                 ctx.fillText(`${t}°C`, gx - 6, py + 3);
             });
@@ -460,7 +467,7 @@
                     ctx.moveTo(gx, bpy);
                     ctx.lineTo(gx + gw, bpy);
                     ctx.strokeStyle = sub.color;
-                    ctx.globalAlpha = 0.22;
+                    ctx.globalAlpha = 0.35;
                     ctx.stroke();
                     ctx.restore();
                 }
@@ -489,21 +496,25 @@
                 ctx.arc(lx, ly, 4.5, 0, Math.PI * 2);
                 ctx.fillStyle = sub.evaporatedDone ? sub.color : '#ffffff';
                 ctx.fill();
-                ctx.strokeStyle = sub.evaporatedDone ? '#ffffff' : sub.color;
+                ctx.strokeStyle = sub.color;
                 ctx.lineWidth = 2;
                 ctx.stroke();
             });
 
+            // Caja sutil para la leyenda sobre fondo claro
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.fillRect(gx + 8, gy + 8, 175, 58);
+
             ctx.textAlign = 'left';
             substances.forEach((sub, i) => {
                 const bp = getBoilingPoint(sub, pressure);
-                const ly = gy + 20 + i * 18;
+                const ly = gy + 22 + i * 18;
                 ctx.fillStyle = sub.color;
-                ctx.fillRect(gx + 12, ly - 8, 14, 3.5);
-                ctx.fillStyle = '#f1f5f9';
-                ctx.font = '11px Inter, sans-serif';
+                ctx.fillRect(gx + 14, ly - 8, 14, 3.5);
+                ctx.fillStyle = '#1e293b';
+                ctx.font = '600 11px Inter, sans-serif';
                 const statusTag = sub.evaporatedDone ? ' · Evaporado' : '';
-                ctx.fillText(`${sub.name} (Eb: ${bp.toFixed(1)}°C)${statusTag}`, gx + 32, ly - 2);
+                ctx.fillText(`${sub.name} (Eb: ${bp.toFixed(1)}°C)${statusTag}`, gx + 34, ly - 2);
             });
         }
 
@@ -540,4 +551,3 @@
     </script>
 </body>
 </html>
-```
